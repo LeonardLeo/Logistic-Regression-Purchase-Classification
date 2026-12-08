@@ -1,21 +1,20 @@
 # Logistic Regression
 
-Predicting whether a customer will purchase a product based on their age and estimated salary. The project uses logistic regression to separate the two purchase classes and visualise the resulting decision boundary.
+Logistic regression classifies customer purchase decisions using age and estimated salary. The decision boundary illustrates how the two numerical features distinguish the purchase and non-purchase classes.
 
 ## Data and evaluation
 
-The `Social_Network_Ads.csv` dataset contains 400 observations, split into 300 training and 100 test records. The target is `Purchased` (0 or 1).
+The included `Social_Network_Ads.csv` contains 400 records. Age and estimated salary are the inputs; `Purchased` is the binary target.
 
-Logistic regression with standardised numerical features.
-
-The script reports accuracy, error rate, class-0 precision and recall, and ten-fold cross-validation accuracy. Training and test decision regions are plotted with Matplotlib.
+The data is split into 300 training and 100 test observations using a stratified split. Feature scaling is fitted within the model pipeline, including independently in each cross-validation fold. Ten-fold stratified cross-validation uses only the training set. The held-out test set is used to report accuracy, error rate, purchase-class precision and recall, and the confusion matrix.
 
 ## Usage
 
 ```bash
-python -m pip install numpy pandas matplotlib scikit-learn
-cd "logistic regression"
-python "Logistic Regression.py"
+python -m pip install -r requirements.txt
+python "logistic regression/Logistic Regression.py"
 ```
 
-*June 2022 | Machine learning fundamentals. The historical code standardises features before the split, so its evaluation is exploratory rather than an independent performance estimate.*
+The scripts print evaluation metrics and display training and test decision regions in the original feature units.
+
+Run `python -m unittest -v` to check the evaluation and plots.
